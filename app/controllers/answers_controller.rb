@@ -16,7 +16,7 @@ class AnswersController < ApplicationController
   private
 
   def require_answer_permission
-    unless current_user&.expert? || current_user&.guest?
+    unless current_user&.expert?
       redirect_to questions_path
     end
   end

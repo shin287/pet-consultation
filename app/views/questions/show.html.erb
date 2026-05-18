@@ -35,7 +35,7 @@
     <% end %>
   </section>
 
-  <% if current_user&.expert? || current_user&.guest? %>
+  <% if current_user&.expert? %>
     <section class="content-card">
       <h2>回答する</h2>
       <% if @answer.errors.any? %>

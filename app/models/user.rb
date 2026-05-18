@@ -11,13 +11,34 @@ class User < ApplicationRecord
   validates :password, presence: true, on: :create
   validates :password_confirmation, presence: true, on: :create
 
-  def self.guest
-    find_or_create_by!(email: "guest@example.com") do |user|
-      user.name = "ゲストユーザー"
+  def self.guest(role)
+    guest_data = {
+      "general" => {
+        email: "guest_general@example.com",
+        name: "ゲストユーザー"
+      },
+      "expert" => {
+        email: "guest_expert@example.com",
+        name: "ゲスト専門家"
+      },
+      "admin" => {
+        email: "guest_admin@example.com",
+        name: "ゲスト管理者"
+      }
+    }
+  
+    data = guest_data[role]
+
+    find_or_create_by!(email: data[:email]) do |user|
+      user.name = data[:name]
       user.password = SecureRandom.urlsafe_base64
       user.password_confirmation = user.password
-      user.role = "general"
+      user.role = role
     end
+  end
+
+  def admin?
+    role == "admin"
   end
 
   def expert?
@@ -25,7 +46,7 @@ class User < ApplicationRecord
   end
 
   def guest?
-    email == "guest@example.com"
+    email.start_with?("guest_")
   end
 
   def general?
