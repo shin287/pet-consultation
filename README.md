@@ -10,7 +10,7 @@
 ---
 
 ## アプリのスクリーンショット
-![トップページ](docs/toppage.png)
+![トップページ](docs/top_page.png)
 
 ---
 
