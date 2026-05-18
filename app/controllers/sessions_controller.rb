@@ -15,8 +15,20 @@ class SessionsController < ApplicationController
     end
   end
 
-  def guest
-    user = User.guest
+  def guest_general
+    user = User.guest("general")
+    session[:user_id] = user.id
+    redirect_to questions_path
+  end
+
+  def guest_expert
+    user = User.guest("expert")
+    session[:user_id] = user.id
+    redirect_to questions_path
+  end
+
+  def guest_admin
+    user = User.guest("admin")
     session[:user_id] = user.id
     redirect_to questions_path
   end

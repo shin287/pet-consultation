@@ -19,7 +19,9 @@
     <% end %>
 
     <div class="guest-login-actions">
-      <%= button_to "ゲストログイン", guest_login_path, method: :post, data: { turbo: false } %>
+      <%= button_to "一般ユーザー用ゲストログイン", guest_login_path, method: :post, data: { turbo: false } %>
+      <%= button_to "専門家用ゲストログイン", expert_guest_login_path, method: :post, data: { turbo: false } %>
+      <%= button_to "管理者用ゲストログイン", admin_guest_login_path, method: :post, data: { turbo: false } %>
     </div>
   </section>
 </main>

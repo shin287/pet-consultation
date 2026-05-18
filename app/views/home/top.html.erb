@@ -13,7 +13,11 @@
         <div class="top-actions">
           <%= link_to "ログイン", login_path %>
           <%= link_to "新規登録", new_user_path %>
-          <%= button_to "ゲストログイン", guest_login_path, method: :post, data: { turbo: false } %>
+        </div>
+        <div class="top-actions">
+          <%= button_to "一般ユーザー用ゲストログイン", guest_login_path, method: :post, data: { turbo: false } %>
+          <%= button_to "専門家用ゲストログイン", expert_guest_login_path, method: :post, data: { turbo: false } %>
+          <%= button_to "管理者用ゲストログイン", admin_guest_login_path, method: :post, data: { turbo: false } %>
         </div>
       <% end %>
 
